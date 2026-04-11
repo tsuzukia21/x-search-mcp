@@ -35,9 +35,11 @@ def _get_client() -> XApiClient:
 def _format_tweet(tweet: dict, user: dict) -> dict:
     pm = tweet.get("public_metrics", {})
     username = user.get("username", "")
+    note = tweet.get("note_tweet") or {}
+    text = note.get("text") or tweet["text"]
     return {
         "id": tweet["id"],
-        "text": tweet["text"],
+        "text": text,
         "created_at": tweet.get("created_at", ""),
         "author_username": username,
         "author_name": user.get("name", ""),

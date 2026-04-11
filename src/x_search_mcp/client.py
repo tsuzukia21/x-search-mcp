@@ -38,7 +38,7 @@ class XApiClient:
             "query": query,
             "max_results": max_results,
             "expansions": "author_id",
-            "tweet.fields": "created_at,public_metrics,lang,author_id",
+            "tweet.fields": "created_at,public_metrics,lang,author_id,note_tweet",
             "user.fields": "username,name",
         }
         if start_time is not None:
@@ -50,7 +50,7 @@ class XApiClient:
     async def get_tweet(self, tweet_id: str) -> dict:
         params = {
             "expansions": "author_id",
-            "tweet.fields": "created_at,public_metrics,lang,author_id",
+            "tweet.fields": "created_at,public_metrics,lang,author_id,note_tweet",
             "user.fields": "username,name",
         }
         return await self._request("GET", f"/tweets/{tweet_id}", params=params)
